@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOBBLE DASH — The Great Turkey Escape</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game-canvas"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-top">
+      <div class="hud-box" id="hud-score-box">
+        <div class="hud-label">SCORE</div>
+        <div class="hud-value" id="hud-score">0</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label">DISTANCE</div>
+        <div class="hud-value"><span id="hud-dist">0</span><span class="hud-unit"> m</span></div>
+        <div id="hud-stage">The Farmyard</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label">🌽 CORN</div>
+        <div class="hud-value" id="hud-corn">0</div>
+      </div>
+    </div>
+    <div id="farmer-wrap">
+      <div id="farmer-label">🧑‍🌾 FARMER</div>
+      <div id="farmer-bar"><div id="farmer-fill"></div></div>
+      <div id="farmer-danger" class="hidden">HE'S RIGHT BEHIND YOU!</div>
+    </div>
+    <div id="progress-wrap">
+      <div id="progress-bar"><div id="progress-fill"></div><div id="progress-gate">🚪 FREEDOM GATE · 1000 m</div></div>
+    </div>
+  </div>
+
+  <!-- transient centre messages: "Close one! +10", "+100 Golden corn!" -->
+  <div id="flash" class="hidden"></div>
+
+  <!-- stage banner -->
+  <div id="banner" class="hidden">
+    <div id="banner-kicker">NOW ENTERING</div>
+    <div id="banner-title">The Farmyard</div>
+    <div id="banner-sub"></div>
+  </div>
+
+  <!-- countdown -->
+  <div id="countdown" class="hidden">3</div>
+
+  <!-- title screen -->
+  <div id="title-screen" class="overlay">
+    <div class="panel title-panel">
+      <div id="title-emoji">🦃</div>
+      <h1 id="game-title">GOBBLE DASH</h1>
+      <div id="game-subtitle">The Great Turkey Escape</div>
+      <p class="story">Thanksgiving is coming — and <b>you</b> are the main course!<br>
+      Outrun the farmer, dodge the ovens and carving knives, and burst through the
+      <b>Freedom Gate at 1,000 m</b> before you end up on the table.</p>
+      <div class="controls-grid">
+        <div><span class="key">◀</span><span class="key">▶</span> / <span class="key">A</span><span class="key">D</span> switch lane</div>
+        <div><span class="key">▲</span> / <span class="key">W</span> / <span class="key">Space</span> jump</div>
+        <div><span class="key">▼</span> / <span class="key">S</span> slide</div>
+        <div><span class="key">P</span> pause · <span class="key">M</span> mute · click sides to switch lane</div>
+      </div>
+      <button id="btn-start" class="big-btn">▶ &nbsp;RUN FOR IT!</button>
+      <div class="tip">Grab corn 🌽 and pumpkins 🎃 for points. Three stumbles with the farmer on your tail feathers… and it's dinner time.</div>
+    </div>
+  </div>
+
+  <!-- pause -->
+  <div id="pause-screen" class="overlay hidden">
+    <div class="panel">
+      <h2>⏸ PAUSED</h2>
+      <p class="story">The farmer is catching his breath too.</p>
+      <button id="btn-resume" class="big-btn">▶ &nbsp;KEEP RUNNING</button>
+      <button id="btn-restart-pause" class="small-btn">↻ Restart run</button>
+    </div>
+  </div>
+
+  <!-- caught -->
+  <div id="caught-screen" class="overlay hidden">
+    <div class="panel end-panel">
+      <div class="end-emoji">🍗</div>
+      <h2 class="end-title caught">CAUGHT!</h2>
+      <p class="story">The farmer got you… see you at the dinner table.</p>
+      <div class="final-stats">
+        <div><span class="fs-label">FINAL SCORE</span><span class="fs-value" id="caught-score">0</span></div>
+        <div><span class="fs-label">DISTANCE</span><span class="fs-value" id="caught-dist">0 m</span></div>
+        <div><span class="fs-label">CORN</span><span class="fs-value" id="caught-corn">0</span></div>
+        <div><span class="fs-label">BEST</span><span class="fs-value" id="caught-best">0</span></div>
+      </div>
+      <button id="btn-retry" class="big-btn">↻ &nbsp;TRY AGAIN</button>
+      <div class="tip">Tip: slide <span class="key">▼</span> under branches, tables and knife racks — jump <span class="key">▲</span> over bales and fences.</div>
+    </div>
+  </div>
+
+  <!-- escaped -->
+  <div id="escaped-screen" class="overlay hidden">
+    <div class="panel end-panel">
+      <div class="end-emoji">🎉</div>
+      <h2 class="end-title escaped">YOU ESCAPED!</h2>
+      <p class="story">Through the Freedom Gate and into the wild — no turkey dinner this year!</p>
+      <div class="final-stats">
+        <div><span class="fs-label">FINAL SCORE</span><span class="fs-value" id="escaped-score">0</span></div>
+        <div><span class="fs-label">DISTANCE</span><span class="fs-value" id="escaped-dist">1,000 m</span></div>
+        <div><span class="fs-label">CORN</span><span class="fs-value" id="escaped-corn">0</span></div>
+        <div><span class="fs-label">BEST</span><span class="fs-value" id="escaped-best">0</span></div>
+      </div>
+      <button id="btn-again" class="big-btn">↻ &nbsp;RUN IT AGAIN</button>
+      <div class="tip">A free turkey runs for fun. Beat your best score!</div>
+    </div>
+  </div>
+
+  <div id="mute-hint">M: sound on/off</div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
